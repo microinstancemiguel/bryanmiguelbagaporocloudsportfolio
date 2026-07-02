@@ -9,29 +9,24 @@ import rAItify3 from "./rAI3.png";
 emailjs.init("vNfhSk7yAHwtaMihM");
 
 const SKILLS = {
-  Frontend: [
-    { name: "JavaScript" },
-    { name: "TypeScript" },
-    { name: "React" },
-    { name: "Tailwind CSS" },
+  Azure: [
+    { name: "Azure Multi Region Architecture" },
+    { name: "Virtual Machine" },
+    { name: "Blob Storage" },
+    { name: "Virtual Network" },
+    { name: "Monitor" },
   ],
-  Backend: [
-    { name: "Node.js" },
-    { name: "Python" },
-    { name: "PHP" },
-    { name: "MySQL" },
-    { name: "MSSQL" },
-  ],
-  Cloud: [
-    { name: "AWS", tag: "Multi-Region" },
-  ],
-  Skills: [
-    { name: "Web Development" },
-    { name: "KALI Linux" },
+  Security: [
     { name: "Wireshark" },
-    { name: "Nmap - Zenmap" },
-    { name: "XAMPP" },
-    { name: "ADOBE", tag: "Illustrator" },
+    { name: "Nmap Zenmap" },
+    { name: "Security Hardening" },
+    { name: "Network Security" },
+    { name: "System Hardening" },
+  ],
+  Tools: [
+    { name: "Git & Github", },
+    { name: "XAMPP", },
+    { name: "Adobe Illustrator", },
   ],
 };
 
@@ -453,9 +448,11 @@ export default function Portfolio() {
               >
                 <span>Manila, Philippines</span>
                 <span style={{ color: "#bbb" }}>·</span>
-                <span>Tech</span>
+                <span>Student</span>
                 <span style={{ color: "#bbb" }}>·</span>
-                <span>Cybersecurity</span>
+                <span>Azure</span>
+                <span style={{ color: "#bbb" }}>·</span>
+                <span>Cloud Operations & Security</span>
                 <span style={{ color: "#bbb" }}>·</span>
                 <span>Civil Service Professional</span>
               </div>
@@ -520,11 +517,9 @@ export default function Portfolio() {
               Summary
             </h2>
             <hr className="rule" style={{ marginBottom: 16 }} />
-            <p style={{ fontSize: 15, lineHeight: 1.85, color: "#333" }}>
-              BSIT student at Adamson University specializing in network infrastructure and data security.
-              Pursuing a career in cloud engineering and architecture with hands-on experience across AWS,
-              full-stack web development, and cybersecurity. Certified in cybersecurity (CC) by ISC2.
-            </p>
+            <p style={{ fontSize: 15, lineHeight: 1.85, color: "#333" }}> BSIT student at Adamson University specializing in Network Infrastructure and Data Security, with a growing focus on Cloud Operations and Cloud Security. Skilled in AWS cloud fundamentals, system administration, cybersecurity, and full-stack development. Experienced in building projects involving web applications, IoT systems, and AI-powered tools.
+
+Certified in Cybersecurity (CC) by ISC2, with strong interests in cloud infrastructure, monitoring, security operations, identity and access management, and multi-region cloud environments. Currently expanding hands-on experience in cloud technologies, networking, and security practices while pursuing a career in cloud operations and security engineering.            </p>
           </div>
         </section>
 
