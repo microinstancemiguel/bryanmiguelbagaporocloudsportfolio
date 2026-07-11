@@ -518,7 +518,7 @@ export default function Portfolio() {
               Summary
             </h2>
             <hr className="rule" style={{ marginBottom: 16 }} />
-            <p style={{ fontSize: 15, lineHeight: 1.85, color: "#333" }}> BSIT student at Adamson University specializing in Network Infrastructure and Data Security, with a growing focus on Cloud Operations and Cloud Security. Skilled in AWS cloud fundamentals, system administration, cybersecurity, and full-stack development. Experienced in building projects involving web applications, IoT systems, and AI-powered tools.
+            <p style={{ fontSize: 15, lineHeight: 1.85, color: "#333" }}> BSIT student at Adamson University specializing in Network Infrastructure and Data Security, with a growing focus on Cloud Operations and Cloud Security. Skilled in Azure cloud fundamentals, system administration, cybersecurity, and full-stack development. Experienced in building projects involving web applications, IoT systems, and AI-powered tools.
 
 Certified in Cybersecurity (CC) by ISC2, with strong interests in cloud infrastructure, monitoring, security operations, identity and access management, and multi-region cloud environments. Currently expanding hands-on experience in cloud technologies, networking, and security practices while pursuing a career in cloud operations and security engineering.            </p>
           </div>
