@@ -34,6 +34,7 @@ const CERTS = [
   { title: "Databases", org: "Certiport — A Pearson VUE Business", year: "2025", status: "Active" },
   { title: "Network Security", org: "Certiport — A Pearson VUE Business", year: "2026", status: "Active" },
   { title: "Certified in Cybersecurity (CC)", org: "ISC2", year: "2026", status: "Active" },
+  { title: "Microsoft Azure Fundamentals AZ-900", org: "Microsoft", year: "2026", status: "Active" },
 ];
 
 const PROJECTS = [
