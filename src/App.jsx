@@ -9,47 +9,81 @@ import rAItify3 from "./rAI3.png";
 emailjs.init("vNfhSk7yAHwtaMihM");
 
 const SKILLS = {
-  Azure: [
-    { name: "Azure Multi Region Architecture" },
-    { name: "Virtual Machine" },
-    { name: "Blob Storage" },
-    { name: "Virtual Network" },
-    { name: "Monitor" },
+  "Cloud & Virtualization": [
+    { name: "Microsoft Azure" },
+    { name: "Azure Virtual Machine" },
+    { name: "Azure RBAC" },
+    { name: "Azure Entra ID" },
+    { name: "Azure Multi-Region Architecture" },
+    { name: "Blob Storage · Virtual Network · Monitor" },
   ],
-  Security: [
-    { name: "Wireshark" },
-    { name: "Nmap Zenmap" },
-    { name: "Security Hardening" },
-    { name: "Network Security" },
+  "Network Security & Cybersecurity": [
+    { name: "Security Principles & Security Operations" },
+    { name: "Incident Response" },
+    { name: "Access Control" },
+    { name: "Network Security & Network Administration" },
+    { name: "Wireshark · Nmap / Zenmap" },
     { name: "System Hardening" },
   ],
+  "Languages & Frameworks": [
+    { name: "Python · JavaScript · HTML" },
+    { name: "MySQL & MSSQL · Database Design" },
+    { name: "ReactJS · NodeJS" },
+  ],
   Tools: [
-    { name: "Git & Github", },
-    { name: "XAMPP", },
-    { name: "Adobe Illustrator", },
+    { name: "Git & GitHub" },
+    { name: "VSCode" },
+    { name: "Cloudflare" },
+    { name: "MS Office · Google Workspace" },
+    { name: "XAMPP · Adobe Illustrator" },
   ],
 };
 
 const CERTS = [
-  { title: "Databases", org: "Certiport — A Pearson VUE Business", year: "2025", status: "Active" },
-  { title: "Network Security", org: "Certiport — A Pearson VUE Business", year: "2026", status: "Active" },
+  { title: "Civil Service Eligible (Professional Level)", org: "Civil Service Commission", year: "2025", status: "Eligible" },
+  { title: "DICT Recognized Professional – Level 1", org: "Department of Information and Communications Technology", year: "2026", status: "Recognized" },
+  { title: "Microsoft Certified: Azure Fundamentals (AZ-900)", org: "Microsoft", year: "2026", status: "Active" },
   { title: "Certified in Cybersecurity (CC)", org: "ISC2", year: "2026", status: "Active" },
-  { title: "Microsoft Azure Fundamentals AZ-900", org: "Microsoft", year: "2026", status: "Active" },
+  { title: "Certified LLM Security Professional (CLLMSP)", org: "Red Team Leaders", year: "2026", status: "Active" },
+  { title: "Network Security", org: "Certiport — A Pearson VUE Business", year: "2026", status: "Active" },
+  { title: "Databases", org: "Certiport — A Pearson VUE Business", year: "2025", status: "Active" },
 ];
 
 const PROJECTS = [
   {
-    title: "rAItify v1",
-    desc: "A browser extension that detects A.I contents. Powered by GROQ Llama Scout",
-    tech: "JS Vanilla · Chrome Extension (Manifest V3) · Groq API Llama4 Scout · Node.js · Git + GitHub · MutationObserver · Chrome Storage · Fetch API · Canvas API",
+    title: "LinkNayan: Gym Management System with Air Quality Monitoring & Automated IoT Device",
+    desc: "A capstone project for local gym communities: real-time monitoring and control of members, attendance, and air quality.",
+    points: [
+      "Full-stack platform on Node.js/Express and Socket.io, with Firebase/Firestore as the database and Cloudflare for secure remote access to the dashboard and device controls.",
+      "ESP32 and ESP8266 microcontrollers track CO2, PM2.5, temperature, and humidity, triggering automated alerts when readings exceed set thresholds.",
+      "Groq's Llama 3.3-70B generates environmental and operational recommendations.",
+      "Dashboards for members, attendance, devices, and calendar, plus a QR-code member portal for check-in and facility access.",
+    ],
+    tech: "Node.js · Express · Socket.io · Firebase/Firestore · Cloudflare · ESP32/ESP8266 · Groq Llama 3.3-70B",
+    icon: Linknayan48,
+    imgs: [],
+  },
+  {
+    title: "AI Media Checker (rAItify v1)",
+    desc: "A Chrome extension that detects AI-generated text on any webpage, powered by Groq's Llama 4 Scout.",
+    points: [
+      "Analyzes webpage content and flags AI-generated text directly in the browser.",
+      "Real-time text processing and API integration for instant AI-content analysis.",
+      "Lightweight, intuitive interface for content verification and research.",
+    ],
+    tech: "JS Vanilla · Chrome Extension (Manifest V3) · Groq API Llama 4 Scout · Node.js · Git + GitHub · MutationObserver · Chrome Storage · Fetch API · Canvas API",
     icon: icon48,
     imgs: [rAItify1, rAItify2, rAItify3],
   },
   {
-    title: "LinkNayan: Gym Management System w/ Air Quality Monitoring & IoT Device",
-    desc: "A capstone project designed for local gym communities.(open for enhancement)",
-    tech: "ESP32 · Sensors · Circuits · C++ · Node.js · Groq API · Chart.js · MSSQL",
-    icon: Linknayan48,
+    title: "Linux Server Home Lab",
+    desc: "A RHEL 8 virtual machine in VirtualBox running core network services.",
+    points: [
+      "Configured a local package repository.",
+      "Set up network services including BIND DNS, DHCP, Apache HTTP Server, and a Squid proxy.",
+    ],
+    tech: "RHEL 8 · VirtualBox · BIND · DHCP · Apache · Squid",
+    icon: null,
     imgs: [],
   },
 ];
@@ -447,7 +481,7 @@ export default function Portfolio() {
                 className="info-titles"
                 style={{ fontSize: 13, letterSpacing: "0.1em", textTransform: "uppercase", color: "#555", marginBottom: 12, display: "flex", flexWrap: "wrap", gap: "0 18px" }}
               >
-                <span>Manila, Philippines</span>
+                <span>Taguig City, Philippines</span>
                 <span style={{ color: "#bbb" }}>·</span>
                 <span>Student</span>
                 <span style={{ color: "#bbb" }}>·</span>
@@ -491,10 +525,11 @@ export default function Portfolio() {
                 <p style={{ fontSize: 13, color: "#888" }}>
                   Network Infrastructure &amp; Data Security · College of Computing and Information Technology
                 </p>
+                <p style={{ fontSize: 13, color: "#555", marginTop: 3, fontStyle: "italic" }}>Dean&apos;s Lister (2025 – 2026)</p>
               </div>
               <div style={{ textAlign: "right", fontSize: 13, color: "#555", whiteSpace: "nowrap" }}>
                 <p>Manila, PH</p>
-                <p style={{ color: "#888", marginTop: 3 }}>1st Year - 4th Year · 2022 – 2027</p>
+                <p style={{ color: "#888", marginTop: 3 }}>Expected graduation · July 2027</p>
               </div>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: 8, alignItems: "baseline", marginTop: 16 }}>
@@ -503,11 +538,11 @@ export default function Portfolio() {
                 <p style={{ fontSize: 14, color: "#555", fontStyle: "italic", marginBottom: 3 }}>
                   Science, Technology, Engineering &amp; Mathematics
                 </p>
-                <p style={{ fontSize: 13, color: "#888" }}>STEM Engineering, BED</p>
+                <p style={{ fontSize: 13, color: "#888" }}>Grade 11 (2020 – 2021) &amp; Grade 12 (2021 – 2022): With Honors</p>
               </div>
               <div style={{ textAlign: "right", fontSize: 13, color: "#555", whiteSpace: "nowrap" }}>
                 <p>Manila, PH</p>
-                <p style={{ color: "#888", marginTop: 3 }}>Grade 11 – 12 · 2020 – 2022</p>
+                <p style={{ color: "#888", marginTop: 3 }}>Graduated July 2022</p>
               </div>
             </div>
           </div>
@@ -521,6 +556,29 @@ export default function Portfolio() {
             <p style={{ fontSize: 15, lineHeight: 1.85, color: "#333" }}> BSIT student at Adamson University specializing in Network Infrastructure and Data Security, with a growing focus on Cloud Operations and Cloud Security. Skilled in Azure cloud fundamentals, system administration, cybersecurity, and full-stack development. Experienced in building projects involving web applications, IoT systems, and AI-powered tools.
 
 Certified in Cybersecurity (CC) by ISC2, with strong interests in cloud infrastructure, monitoring, security operations, identity and access management, and multi-region cloud environments. Currently expanding hands-on experience in cloud technologies, networking, and security practices while pursuing a career in cloud operations and security engineering.            </p>
+          </div>
+
+          {/* Leadership */}
+          <div style={{ marginTop: 40 }}>
+            <h2 style={{ fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: 10, fontWeight: 500 }}>
+              Leadership Experience
+            </h2>
+            <hr className="rule" style={{ marginBottom: 16 }} />
+            <p style={{ fontSize: 16, fontWeight: 500, marginBottom: 3 }}>Adamson University Mathematics Society</p>
+            <p style={{ fontSize: 14, color: "#555", fontStyle: "italic", marginBottom: 8 }}>Environmental Director</p>
+            <ul style={{ fontSize: 14, color: "#333", lineHeight: 1.7, paddingLeft: 18 }}>
+              <li>Led a charity chess tournament that raised funds and awareness for stray dog welfare.</li>
+              <li>Collaborated with officers and volunteers to plan academic, environmental, and student engagement events throughout the year.</li>
+            </ul>
+          </div>
+
+          {/* Languages */}
+          <div style={{ marginTop: 40 }}>
+            <h2 style={{ fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: 10, fontWeight: 500 }}>
+              Languages
+            </h2>
+            <hr className="rule" style={{ marginBottom: 16 }} />
+            <p style={{ fontSize: 15, color: "#333" }}>Filipino · English</p>
           </div>
         </section>
 
@@ -553,7 +611,7 @@ Certified in Cybersecurity (CC) by ISC2, with strong interests in cloud infrastr
                   <p style={{ fontSize: 15, fontWeight: 500, margin: "0 0 4px", color: "#1a1a1a" }}>{p.title}</p>
                   <p style={{
                     fontSize: 13, color: "#666", margin: "0 0 6px", lineHeight: 1.5,
-                    whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
+                    overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical",
                   }}>{p.desc}</p>
                   <p style={{ fontSize: 11, letterSpacing: "0.1em", textTransform: "uppercase", color: "#aaa", margin: 0 }}>
                     {p.tech}
@@ -594,6 +652,12 @@ Certified in Cybersecurity (CC) by ISC2, with strong interests in cloud infrastr
                   </div>
                   <button className="lb-close-btn" onClick={closeLightbox} aria-label="Close">×</button>
                 </div>
+
+                {currentProj.points && (
+                  <ul style={{ fontSize: 13, color: "#444", lineHeight: 1.65, padding: "14px 20px 14px 38px", borderBottom: "1px solid #eee", margin: 0 }}>
+                    {currentProj.points.map((t, i) => <li key={i} style={{ marginBottom: 4 }}>{t}</li>)}
+                  </ul>
+                )}
 
                 {/* Image stage */}
                 <div className="lb-img-stage">
@@ -707,7 +771,6 @@ Certified in Cybersecurity (CC) by ISC2, with strong interests in cloud infrastr
                 {skills.map((s) => (
                   <div key={s.name} className="skill-row">
                     <span style={{ color: "#1a1a1a" }}>{s.name}</span>
-                    <span style={{ fontSize: 13, color: "#888", fontStyle: "italic" }}>{s.tag}</span>
                   </div>
                 ))}
               </div>
@@ -729,7 +792,7 @@ Certified in Cybersecurity (CC) by ISC2, with strong interests in cloud infrastr
               { label: "Email", val: "bryanmiguelbagaporoclouds@gmail.com", href: "mailto:bryanmiguelbagaporoclouds@gmail.com" },
               { label: "LinkedIn", val: "in/bryan-miguel-bagaporo", href: "https://linkedin.com/in/bryan-miguel-bagaporo" },
               { label: "GitHub", val: "github.com/microinstancesmiguel", href: "https://github.com/microinstancesmiguel" },
-              { label: "Location", val: "Manila, Philippines", href: null },
+              { label: "Location", val: "Taguig City, Philippines", href: null },
             ].map((row, i) => (
               <div key={row.label} style={{
                 padding: "18px 0",
@@ -791,7 +854,7 @@ Certified in Cybersecurity (CC) by ISC2, with strong interests in cloud infrastr
 
       <footer style={{ borderTop: "1px solid #1a1a1a", padding: "18px 40px", maxWidth: 800, margin: "0 auto" }}>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, color: "#aaa", letterSpacing: "0.06em" }}>
-          <span>Bryan Miguel Bagaporo · Manila, PH</span>
+          <span>Bryan Miguel Bagaporo · Taguig City, PH</span>
           <span>{new Date().getFullYear()}</span>
         </div>
       </footer>
