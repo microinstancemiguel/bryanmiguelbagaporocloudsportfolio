@@ -1,11 +1,6 @@
 import { useState, useEffect } from "react";
 import emailjs from "@emailjs/browser";
 import photo from "./AIGoatman.jpg";
-import icon48 from "./icon48.png";
-import Linknayan48 from "./Linknayan48.png";
-import rAItify1 from "./rAI1.png";
-import rAItify2 from "./rAI2.png";
-import rAItify3 from "./rAI3.png";
 emailjs.init("vNfhSk7yAHwtaMihM");
 
 const SKILLS = {
@@ -60,8 +55,6 @@ const PROJECTS = [
       "Dashboards for members, attendance, devices, and calendar, plus a QR-code member portal for check-in and facility access.",
     ],
     tech: "Node.js · Express · Socket.io · Firebase/Firestore · Cloudflare · ESP32/ESP8266 · Groq Llama 3.3-70B",
-    icon: Linknayan48,
-    imgs: [],
   },
   {
     title: "AI Media Checker (rAItify v1)",
@@ -72,8 +65,6 @@ const PROJECTS = [
       "Lightweight, intuitive interface for content verification and research.",
     ],
     tech: "JS Vanilla · Chrome Extension (Manifest V3) · Groq API Llama 4 Scout · Node.js · Git + GitHub · MutationObserver · Chrome Storage · Fetch API · Canvas API",
-    icon: icon48,
-    imgs: [rAItify1, rAItify2, rAItify3],
   },
   {
     title: "Linux Server Home Lab",
@@ -83,8 +74,6 @@ const PROJECTS = [
       "Set up network services including BIND DNS, DHCP, Apache HTTP Server, and a Squid proxy.",
     ],
     tech: "RHEL 8 · VirtualBox · BIND · DHCP · Apache · Squid",
-    icon: null,
-    imgs: [],
   },
 ];
 
@@ -92,38 +81,10 @@ const NAV = ["About", "Projects", "Certificates", "Stack", "Contact"];
 
 export default function Portfolio() {
   const [active, setActive] = useState("About");
-  const [proj, setProj] = useState(0);
-  const [slide, setSlide] = useState(0);
-  const [lightbox, setLightbox] = useState(false);
   const [form, setForm] = useState({ from_name: "", from_email: "", subject: "", message: "" });
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState(null);
-
-  const openProject = (i) => {
-    setProj(i);
-    setSlide(0);
-    setLightbox(true);
-  };
-
-  const closeLightbox = () => setLightbox(false);
-
-  const currentProj = PROJECTS[proj];
-  const imgs = currentProj.imgs || [];
-
-  const goSlide = (n) => setSlide((n + imgs.length) % imgs.length);
-
-  // Close lightbox on Escape key
-  useEffect(() => {
-    const handler = (e) => { if (e.key === "Escape") setLightbox(false); };
-    window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
-  }, []);
-
-  // Lock body scroll when lightbox open
-  useEffect(() => {
-    document.body.style.overflow = lightbox ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
-  }, [lightbox]);
+  const [open, setOpen] = useState(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -169,14 +130,6 @@ export default function Portfolio() {
       setSending(false);
     }
   };
-
-  const PlaceholderIcon = ({ size = 48 }) => (
-    <svg width={size * 0.46} height={size * 0.46} viewBox="0 0 24 24" fill="none" stroke="#ccc" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="3" width="18" height="18" rx="2" />
-      <circle cx="8.5" cy="8.5" r="1.5" />
-      <polyline points="21 15 16 10 5 21" />
-    </svg>
-  );
 
   return (
     <div style={{
@@ -268,149 +221,26 @@ export default function Portfolio() {
         .send-btn:hover:not(:disabled) { background: #1a1a1a; color: #faf9f7; }
         .send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-        /* Project card */
-        .proj-card {
+        .proj-toggle {
           display: flex;
-          align-items: center;
-          gap: 20px;
-          padding: 16px 20px;
-          background: #fff;
-          border: 1px solid #e8e5e0;
-          border-radius: 8px;
-          cursor: pointer;
-          text-align: left;
+          align-items: flex-start;
+          gap: 16px;
           width: 100%;
-          font-family: 'EB Garamond', serif;
-          transition: border-color 0.18s, box-shadow 0.18s;
-        }
-        .proj-card:hover {
-          border-color: #1a1a1a;
-        }
-        .proj-card-icon {
-          width: 48px;
-          height: 48px;
-          flex-shrink: 0;
-          border-radius: 10px;
-          border: 1px solid #e8e5e0;
-          background: #f5f3ef;
-          overflow: hidden;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-        .proj-card-arrow {
-          font-size: 22px;
-          color: #ccc;
-          flex-shrink: 0;
-          line-height: 1;
-          transition: color 0.18s;
-        }
-        .proj-card:hover .proj-card-arrow { color: #888; }
-
-        /* Lightbox */
-        .lightbox-overlay {
-          position: fixed;
-          inset: 0;
-          z-index: 200;
-          background: rgba(10, 10, 10, 0.6);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          padding: 20px;
-        }
-        .lightbox-box {
-          background: #faf9f7;
-          border-radius: 10px;
-          border: 1px solid #ddd;
-          width: 640px;
-          max-width: 100%;
-          font-family: 'EB Garamond', serif;
-          overflow: hidden;
-          display: flex;
-          flex-direction: column;
-        }
-        .lb-header {
-          display: flex;
-          align-items: center;
-          gap: 14px;
-          padding: 16px 20px;
-          border-bottom: 1px solid #eee;
-          flex-shrink: 0;
-        }
-        .lb-icon-wrap {
-          width: 40px;
-          height: 40px;
-          border-radius: 8px;
-          border: 1px solid #e8e5e0;
-          background: #f5f3ef;
-          overflow: hidden;
-          flex-shrink: 0;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-        .lb-img-stage {
-          background: #f0ede8;
-          min-height: 300px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          position: relative;
-          flex: 1;
-        }
-        .lb-slide-btn {
-          position: absolute;
-          top: 50%;
-          transform: translateY(-50%);
-          background: #faf9f7;
-          border: 1px solid #ddd;
-          border-radius: 50%;
-          width: 34px;
-          height: 34px;
-          cursor: pointer;
-          font-size: 18px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          color: #555;
-          transition: background 0.15s;
-          line-height: 1;
-          font-family: 'EB Garamond', serif;
-        }
-        .lb-slide-btn:hover { background: #1a1a1a; color: #faf9f7; border-color: #1a1a1a; }
-        .lb-footer {
-          padding: 12px 20px;
-          border-top: 1px solid #eee;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 8px;
-          flex-shrink: 0;
-        }
-        .lb-dot {
-          width: 7px;
-          height: 7px;
-          border-radius: 50%;
-          border: 1px solid #1a1a1a;
-          background: transparent;
-          cursor: pointer;
-          padding: 0;
-          transition: background 0.2s;
-        }
-        .lb-dot.active { background: #1a1a1a; }
-        .lb-close-btn {
-          margin-left: auto;
+          padding: 22px 0;
           background: none;
           border: none;
           cursor: pointer;
-          font-size: 22px;
-          color: #888;
-          line-height: 1;
-          padding: 2px 4px;
-          transition: color 0.15s;
+          text-align: left;
           font-family: 'EB Garamond', serif;
         }
-        .lb-close-btn:hover { color: #1a1a1a; }
+        .proj-toggle-icon {
+          font-size: 22px;
+          line-height: 1;
+          color: #888;
+          flex-shrink: 0;
+          transition: color 0.18s;
+        }
+        .proj-toggle:hover .proj-toggle-icon { color: #1a1a1a; }
 
         @media (max-width: 640px) {
           .two-col { grid-template-columns: 1fr !important; }
@@ -419,7 +249,6 @@ export default function Portfolio() {
           .about-header .info-links { justify-content: center !important; }
           .about-header .info-titles { justify-content: center !important; }
           .form-two-col { grid-template-columns: 1fr !important; }
-          .proj-card { gap: 14px; padding: 14px 16px; }
         }
       `}</style>
 
@@ -553,9 +382,7 @@ export default function Portfolio() {
               Summary
             </h2>
             <hr className="rule" style={{ marginBottom: 16 }} />
-            <p style={{ fontSize: 15, lineHeight: 1.85, color: "#333" }}> BSIT student at Adamson University specializing in Network Infrastructure and Data Security, with a growing focus on Cloud Operations and Cloud Security. Skilled in Azure cloud fundamentals, system administration, cybersecurity, and full-stack development. Experienced in building projects involving web applications, IoT systems, and AI-powered tools.
-
-Certified in Cybersecurity (CC) by ISC2, with strong interests in cloud infrastructure, monitoring, security operations, identity and access management, and multi-region cloud environments. Currently expanding hands-on experience in cloud technologies, networking, and security practices while pursuing a career in cloud operations and security engineering.            </p>
+            <p style={{ fontSize: 15, lineHeight: 1.85, color: "#333" }}> BSIT student at Adamson University with a focus on network infrastructure and security. I enjoy working with cloud platforms, systems, and the tools that keep them secure and running. I like building practical things, from web apps to IoT and AI-powered tools, and I'm always learning something new. </p>
           </div>
 
           {/* Leadership */}
@@ -591,145 +418,36 @@ Certified in Cybersecurity (CC) by ISC2, with strong interests in cloud infrastr
           </h2>
           <hr className="rule" style={{ marginBottom: 24 }} />
 
-          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            {PROJECTS.map((p, i) => (
-              <button
-                key={i}
-                className="proj-card"
-                onClick={() => openProject(i)}
-              >
-                {/* Icon */}
-                <div className="proj-card-icon">
-                  {p.icon
-                    ? <img src={p.icon} alt={p.title + " icon"} style={{ width: 48, height: 48, objectFit: "cover" }} />
-                    : <PlaceholderIcon size={48} />
-                  }
+          <div>
+            {PROJECTS.map((p, i) => {
+              const isOpen = open === i;
+              return (
+                <div key={p.title} style={{ borderBottom: i < PROJECTS.length - 1 ? "1px solid #eee" : "none" }}>
+                  <button
+                    className="proj-toggle"
+                    onClick={() => setOpen(isOpen ? null : i)}
+                    aria-expanded={isOpen}
+                  >
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <p style={{ fontSize: 16, fontWeight: 500, marginBottom: 4, color: "#1a1a1a" }}>{p.title}</p>
+                      <p style={{ fontSize: 14, color: "#555", fontStyle: "italic" }}>{p.desc}</p>
+                    </div>
+                    <span className="proj-toggle-icon">{isOpen ? "−" : "+"}</span>
+                  </button>
+                  {isOpen && (
+                    <div style={{ paddingBottom: 22 }}>
+                      <ul style={{ fontSize: 14, color: "#333", lineHeight: 1.7, paddingLeft: 18, marginBottom: 12 }}>
+                        {p.points.map((t, j) => <li key={j}>{t}</li>)}
+                      </ul>
+                      <p style={{ fontSize: 11, letterSpacing: "0.1em", textTransform: "uppercase", color: "#888" }}>
+                        {p.tech}
+                      </p>
+                    </div>
+                  )}
                 </div>
-
-                {/* Info */}
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <p style={{ fontSize: 15, fontWeight: 500, margin: "0 0 4px", color: "#1a1a1a" }}>{p.title}</p>
-                  <p style={{
-                    fontSize: 13, color: "#666", margin: "0 0 6px", lineHeight: 1.5,
-                    overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical",
-                  }}>{p.desc}</p>
-                  <p style={{ fontSize: 11, letterSpacing: "0.1em", textTransform: "uppercase", color: "#aaa", margin: 0 }}>
-                    {p.tech}
-                  </p>
-                </div>
-
-                {/* Arrow */}
-                <span className="proj-card-arrow">›</span>
-              </button>
-            ))}
+              );
+            })}
           </div>
-
-          {/* LIGHTBOX */}
-          {lightbox && (
-            <div
-              className="lightbox-overlay"
-              onClick={closeLightbox}
-            >
-              <div
-                className="lightbox-box"
-                onClick={(e) => e.stopPropagation()}
-              >
-                {/* Header */}
-                <div className="lb-header">
-                  <div className="lb-icon-wrap">
-                    {currentProj.icon
-                      ? <img src={currentProj.icon} alt="" style={{ width: 40, height: 40, objectFit: "cover" }} />
-                      : <PlaceholderIcon size={40} />
-                    }
-                  </div>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <p style={{ fontSize: 16, fontWeight: 500, margin: "0 0 2px", color: "#1a1a1a" }}>
-                      {currentProj.title}
-                    </p>
-                    <p style={{ fontSize: 12, color: "#888", margin: 0, fontStyle: "italic", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                      {currentProj.desc}
-                    </p>
-                  </div>
-                  <button className="lb-close-btn" onClick={closeLightbox} aria-label="Close">×</button>
-                </div>
-
-                {currentProj.points && (
-                  <ul style={{ fontSize: 13, color: "#444", lineHeight: 1.65, padding: "14px 20px 14px 38px", borderBottom: "1px solid #eee", margin: 0 }}>
-                    {currentProj.points.map((t, i) => <li key={i} style={{ marginBottom: 4 }}>{t}</li>)}
-                  </ul>
-                )}
-
-                {/* Image stage */}
-                <div className="lb-img-stage">
-                  {imgs.length > 0 ? (
-                    <>
-                      <img
-                        key={`${proj}-${slide}`}
-                        src={imgs[slide]}
-                        alt={`${currentProj.title} screenshot ${slide + 1}`}
-                        style={{
-                          maxWidth: "100%",
-                          maxHeight: 380,
-                          width: "auto",
-                          height: "auto",
-                          objectFit: "contain",
-                          display: "block",
-                          padding: "20px 56px",
-                        }}
-                      />
-                      {imgs.length > 1 && (
-                        <>
-                          <button
-                            className="lb-slide-btn"
-                            style={{ left: 10 }}
-                            onClick={() => goSlide(slide - 1)}
-                            aria-label="Previous screenshot"
-                          >‹</button>
-                          <button
-                            className="lb-slide-btn"
-                            style={{ right: 10 }}
-                            onClick={() => goSlide(slide + 1)}
-                            aria-label="Next screenshot"
-                          >›</button>
-                        </>
-                      )}
-                    </>
-                  ) : (
-                    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12, color: "#bbb", fontStyle: "italic", fontSize: 14 }}>
-                      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#ccc" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
-                        <rect x="3" y="3" width="18" height="18" rx="2" />
-                        <circle cx="8.5" cy="8.5" r="1.5" />
-                        <polyline points="21 15 16 10 5 21" />
-                      </svg>
-                      <span>No screenshots yet</span>
-                    </div>
-                  )}
-                </div>
-
-                {/* Tech tags + dots footer */}
-                <div className="lb-footer" style={{ flexDirection: "column", gap: 10 }}>
-                  <p style={{ fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: "#aaa", margin: 0, textAlign: "center" }}>
-                    {currentProj.tech}
-                  </p>
-                  {imgs.length > 1 && (
-                    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                      {imgs.map((_, i) => (
-                        <button
-                          key={i}
-                          className={`lb-dot${i === slide ? " active" : ""}`}
-                          onClick={() => setSlide(i)}
-                          aria-label={`Screenshot ${i + 1}`}
-                        />
-                      ))}
-                      <span style={{ fontSize: 11, color: "#aaa", letterSpacing: "0.08em", marginLeft: 4 }}>
-                        {slide + 1} / {imgs.length}
-                      </span>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-          )}
         </section>
 
         <hr className="rule" />
